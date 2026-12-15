@@ -37,7 +37,7 @@ Justification: the research questions ask how strongly chatbot personalization a
 | Moderator | Tech-savviness (TECH) | Mean of 3 Likert items |
 | Moderator | Product price/complexity (COMPLEX) | Mean of 3 Likert items |
 | Dependent (what we measure) | Satisfaction (H1), Brand trust (H2, H3b), Repurchase intention (REPUR, H3a) | Mean of 3 Likert items each |
-| Controlled (held constant or adjusted for) | Age, income, purchase frequency | Included as control variables in every model |
+| Controlled (held constant or adjusted for) | Age, purchase frequency | Included as control variables in every model. Income was planned but was not collected in the survey, so it is not used |
 | Controlled (technical conditions) | Random seed 42, Python 3.12, pinned library versions, Docker image python:3.12-slim, 2000 bootstrap resamples | Fixed in `configs/config.yaml`, `requirements.txt`, `Dockerfile` |
 
 ## 5. Metrics and Baseline
@@ -46,11 +46,18 @@ Justification: the research questions ask how strongly chatbot personalization a
 |---|---|
 | Primary metric | Standardized regression coefficient (beta) of the key term in each model, with p-value (alpha = 0.05) and bootstrap 95% confidence interval; model R-squared |
 | Guardrail metrics | Cronbach's alpha >= 0.70 for every construct (reliability); maximum VIF <= 5.0 among predictors (multicollinearity) |
-| Baseline | Controls-only model (age, income, purchase frequency). A hypothesis model must explain more variance (R-squared) than this baseline to be considered informative |
+| Baseline | Controls-only model (age, purchase frequency). A hypothesis model must explain more variance (R-squared) than this baseline to be considered informative |
 
 ## 6. Reproducibility Summary
 
 - Pipeline: `src/benchmark.py`, configured by `configs/config.yaml`.
 - Run: `docker build -t chatbot-repurchase .` then `docker run --rm -v "${PWD}/results:/app/results" chatbot-repurchase`.
-- Data: a synthetic 10-row sample is tracked in `data/sample/`; real survey responses stay in `data/raw/` and are never published.
-- The sample results are a smoke test only and carry no statistical meaning. The full PLS-SEM analysis is performed on the collected survey data in the main study phase.
+- Data: the collected survey responses (N = 115, no direct identifiers) are tracked in `data/sample/survey_sample.csv`; the original export is kept locally in `data/raw/` (git-ignored). Column definitions: `docs/data_contract.md`.
+- Analysis status: the results in `README.md` come from the OLS pipeline above. PLS-SEM, named as a target method in section 2, has not been run in this repository.
+
+## 7. Data Quality and Limitations
+
+- Reliability guardrail (Cronbach's alpha >= 0.70): met by 2 of 7 constructs (PERS, REPUR); not met by AVAIL, SAT, TRUST, TECH and COMPLEX. Values are in `README.md`.
+- Multicollinearity guardrail (VIF <= 5.0): met in all four models.
+- Attention check: 7 of 115 respondents failed it. They are retained in the main analysis; excluding them does not change any hypothesis decision.
+- Sample: ages 19-30 (median 21); cross-sectional self-report from a single source; no income variable.
