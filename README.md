@@ -46,7 +46,8 @@ The file `data/sample/survey_sample.csv` holds the **survey dataset analysed in 
     |   |-- benchmark.py             # Task 2 survey analysis pipeline
     |   |-- run_experiment.py        # generates the raw benchmark log
     |   |-- process_data.py          # warm-up filtering and aggregation
-    |   `-- visualize.py             # publication-ready figures
+    |   |-- visualize.py             # publication-ready figures
+    |   `-- revision_checks.py       # additional checks added after the peer review
     |-- Dockerfile
     |-- requirements.txt             # pinned dependencies
     `-- LICENSE                      # MIT
@@ -132,6 +133,26 @@ Five of the seven constructs are below the 0.70 guardrail, and REPUR passes only
 - Dependency versions pinned in `requirements.txt`; base image `python:3.12-slim`.
 - Every parameter is in the config file; no values are hard-coded in the script.
 - The survey results above are reproduced by `python src/benchmark.py --config configs/config.yaml`; two consecutive runs give identical `results.csv` and `reliability.csv`.
+
+## Revision checks (peer-review follow-up)
+
+`src/revision_checks.py` produces the additional numbers reported in the final paper. Run it from the repository root with the pinned dependencies:
+
+```bash
+python src/revision_checks.py all
+```
+
+A single step can be run with `env`, `speedup-ci`, `equivalence`, `real` or `bstab`. Outputs are written to `data/processed/`.
+
+| Step | Output | Content |
+|---|---|---|
+| `env` | `environment.json` | CPU, RAM, OS, Python and NumPy versions, BLAS and thread settings of the machine that runs it |
+| `speedup-ci` | `speedup_ci.csv` | 95% bootstrap CI of the speed-up S and of the p95 difference, and peak memory per load; computed from `data/raw/test_run.jsonl`, no re-measurement |
+| `equivalence` | `equivalence_check.csv` | Both bootstrap implementations on identical resamples: maximum coefficient difference; two stress cases (nearly collinear and duplicated column) |
+| `real` | `real_data_benchmark.csv` | The benchmark protocol (5 warm-up and 50 evaluation runs, B = 200) on the design matrices of the four survey models (N = 115) |
+| `bstab` | `b_stability.csv` | Stability of the survey bootstrap intervals for B = 200, 1000, 2000 and 5000 |
+
+`env` and `real` depend on the machine (`env` describes the machine that runs it, which is the machine of the paper's benchmark only if the benchmark log was recorded on it). `speedup-ci`, `equivalence` and `bstab` are deterministic for the fixed seed. `bstab` uses a fresh random generator (seed 42) for every model, so for the models after H1 its B = 2000 intervals differ slightly from the main survey table above, which draws all models from one generator.
 
 ## Task 3: Performance Benchmark of the Bootstrap Pipeline
 
