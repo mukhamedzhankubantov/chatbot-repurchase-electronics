@@ -18,7 +18,7 @@ constructs:
   COMPLEX: [COMPLEX1, COMPLEX2, COMPLEX3] # product price/complexity (moderator)
 
 # Control variables (single columns)
-controls: [age, purchase_freq]   # income was not collected in the survey
+controls: [age, purchase_freq]   # income is not available in the dataset
 
 # Models to estimate (one per hypothesis)
 models:

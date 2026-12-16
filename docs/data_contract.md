@@ -4,15 +4,15 @@ Schema of every data file that the repository reads or writes. CSV files are UTF
 
 | File | Role | Written by | Tracked in git |
 |---|---|---|---|
-| `data/sample/survey_sample.csv` | Survey data, input of the Task 2 pipeline | converted from the original export | yes |
-| `data/raw/Online_Shopping_Chatbot_Survey.csv` | Original survey export | survey platform | no (git-ignored) |
+| `data/sample/survey_sample.csv` | Survey data, input of the Task 2 pipeline | converted from the original file as obtained | yes |
+| `data/raw/Online_Shopping_Chatbot_Survey.csv` | Original survey file as obtained | open data source (not documented here) | no (git-ignored) |
 | `data/raw/test_run.jsonl` | Raw Task 3 timing log | `src/run_experiment.py` | yes |
 | `data/processed/metrics_summary.csv` | Task 3 summary table | `src/process_data.py` | yes |
 | `results/results.csv`, `results/reliability.csv`, `results/summary.json`, `results/run.log` | Task 2 outputs | `src/benchmark.py` | no (git-ignored) |
 
 ## 1. Survey data: `data/sample/survey_sample.csv`
 
-115 rows (one per respondent) and 25 columns. No missing values and no duplicate rows. The file contains no names, e-mail addresses or other direct identifiers.
+The dataset was obtained from open data sources: the authors did not collect it, and its original source, collection procedure and license are not documented in this repository. It has 115 rows (one per respondent) and 25 columns. No missing values and no duplicate rows. The file contains no names, e-mail addresses or other direct identifiers.
 
 | Column | Type | Values | Content (English version of the item) |
 |---|---|---|---|
@@ -40,9 +40,9 @@ Schema of every data file that the repository reads or writes. CSV files are UTF
 | COMPLEX3 | int | 1-5 | I needed a lot of information before buying. |
 | attn_check | int | 1-5 | Attention check: "Select 4 here." The respondent passed if the value is 4. Not used by the pipeline. |
 | age | int | 19-30 in this file | "Your age", in years |
-| purchase_freq | int | 1-5 in this file | "How many times a year do you buy electronics online?" Stored as the integer codes of the export; the meaning of each code is defined by the questionnaire and is not recoded here. |
+| purchase_freq | int | 1-5 in this file | "How many times a year do you buy electronics online?" Stored as the integer codes of the file; the meaning of each code is defined by the questionnaire and is not recoded here. |
 
-Constructs (set in `configs/config.yaml`): PERS, AVAIL, SAT, TRUST, REPUR, TECH and COMPLEX, each the mean of its three items. All items are worded in the direction of their construct, so no reverse coding is applied. The scale anchors of the 1-5 codes are defined by the questionnaire and are not stored in the CSV. The original export contains every question in Kazakh, Russian and English.
+Constructs (set in `configs/config.yaml`): PERS, AVAIL, SAT, TRUST, REPUR, TECH and COMPLEX, each the mean of its three items. All items are worded in the direction of their construct, so no reverse coding is applied. The scale anchors of the 1-5 codes are defined by the questionnaire and are not stored in the CSV. The original file contains every question in Kazakh, Russian and English.
 
 Origin: derived from `data/raw/Online_Shopping_Chatbot_Survey.csv` by renaming the columns by position and adding `respondent_id`. No value was changed and no row was removed.
 
