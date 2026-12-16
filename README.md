@@ -4,7 +4,7 @@
 **Course:** Research Methods (Task 2 and Task 3)
 ## Overview
 
-This repository accompanies a quantitative survey study on how AI chatbot personalization and perceived 24/7 availability affect customer satisfaction, brand trust and repurchase intention in online consumer electronics. It contains the methodology card, configuration, the collected survey data (N = 115) and a reproducible analysis pipeline.
+This repository accompanies a quantitative survey study on how AI chatbot personalization and perceived 24/7 availability affect customer satisfaction, brand trust and repurchase intention in online consumer electronics. It contains the methodology card, configuration, an open survey dataset (N = 115) and a reproducible analysis pipeline.
 
 ## System Requirements
 
@@ -25,17 +25,17 @@ How do AI chatbot personalization and perceived 24/7 availability, individually 
 
 ## Methodology Note
 
-The study is a survey with Likert items; the methodology card names PLS-SEM as the target method. This repository contains a lightweight, fully reproducible pipeline: construct scores (mean of items), reliability check (Cronbach's alpha), and one OLS model per hypothesis with standardized betas, bootstrap confidence intervals, VIF and a controls-only baseline. PLS-SEM is not implemented here, so every survey result below is an OLS estimate.
+The study analyses a survey dataset with Likert items; the methodology card names PLS-SEM as the target method. This repository contains a lightweight, fully reproducible pipeline: construct scores (mean of items), reliability check (Cronbach's alpha), and one OLS model per hypothesis with standardized betas, bootstrap confidence intervals, VIF and a controls-only baseline. PLS-SEM is not implemented here, so every survey result below is an OLS estimate.
 
-The file `data/sample/survey_sample.csv` holds the **collected survey responses** (N = 115): 21 Likert items (7 constructs x 3 items, scale 1-5), one attention-check item, age and purchase frequency. It contains no names, e-mail addresses or other direct identifiers (`respondent_id` is a sequential label, R001-R115). Income was not collected, so it is not used as a control variable. The original export with the multilingual question headers is kept locally in `data/raw/` and is git-ignored. Column definitions are in [docs/data_contract.md](docs/data_contract.md).
+The file `data/sample/survey_sample.csv` holds the **survey dataset analysed in this study** (N = 115): 21 Likert items (7 constructs x 3 items, scale 1-5), one attention-check item, age and purchase frequency. It contains no names, e-mail addresses or other direct identifiers (`respondent_id` is a sequential label, R001-R115). Income is not available in the dataset, so it is not used as a control variable. The dataset was obtained from open data sources: the authors did not collect it, and its original source, collection procedure and license are not documented in this repository. The original file as obtained (with the multilingual question headers) is kept locally in `data/raw/` and is git-ignored. Column definitions are in [docs/data_contract.md](docs/data_contract.md).
 
 ## Repository Structure
 
     .
     |-- configs/config.yaml          # all settings
     |-- data/
-    |   |-- sample/                  # survey_sample.csv: collected survey data, N = 115 (tracked)
-    |   |-- raw/                     # original survey export (git-ignored) and benchmark log
+    |   |-- sample/                  # survey_sample.csv: open survey dataset, N = 115 (tracked)
+    |   |-- raw/                     # original survey file as obtained (git-ignored) and benchmark log
     |   |   `-- test_run.jsonl       # raw benchmark log (tracked)
     |   `-- processed/               # metrics_summary.csv
     |-- docs/                        # methodology card, domain model, data contract
@@ -120,10 +120,11 @@ Five of the seven constructs are below the 0.70 guardrail, and REPUR passes only
 
 - **Measurement reliability.** With Cronbach's alpha below 0.70 for 5 of 7 constructs, coefficients that involve these constructs (especially the interaction terms) are likely attenuated by measurement error.
 - **Sample.** Respondents are aged 19-30 (median 21); 41 of 115 are 19 years old. The results cannot be generalized to all online electronics shoppers.
+- **Secondary data.** The dataset was obtained from open data sources and was not collected by the authors. Its collection procedure, sampling and consent are not documented here, so representativeness and response quality cannot be assessed.
 - **Statistical power.** H3a and H3b have 7 regressors (5 predictors and 2 controls) for 115 respondents. For a small effect (partial f2 = 0.02, Cohen's convention) the test of one coefficient at alpha = 0.05 has a power of about 0.32 (noncentral F, lambda = f2 x N); for a medium effect (f2 = 0.15) it is about 0.98. Small interaction effects are therefore unlikely to be detected, and a non-significant result is not evidence of no effect.
 - **Common-method bias.** All constructs were self-reported by the same respondent at the same time. Common-method bias was not tested and may inflate the associations.
 - **Attention check.** 7 of 115 respondents failed the attention-check item (`attn_check` is not 4). They are kept in the main analysis. A sensitivity run without them (N = 108) leads to the same decision for every hypothesis. To reproduce it, copy the CSV, keep the rows with `attn_check == 4`, and point `paths.data` and `paths.results_dir` of a copy of the config to the copies.
-- **Controls.** Income was not collected; the controls are age and purchase frequency (`purchase_freq`, integer codes 1-5 as exported).
+- **Controls.** Income is not available in the dataset; the controls are age and purchase frequency (`purchase_freq`, integer codes 1-5 as provided).
 
 ## Reproducibility
 
