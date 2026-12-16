@@ -1,0 +1,10 @@
+case,p_incl_intercept,cond_X,max_abs_diff,tolerance,status,expected_to_pass
+synthetic n=100,7,1.6037611167589283,9.200973316580985e-15,1e-08,ok,True
+synthetic n=1000,7,1.137142457844044,6.6058269965196814e-15,1e-08,ok,True
+synthetic n=5000,7,1.0589168524830852,3.774758283725532e-15,1e-08,ok,True
+survey H1 (N=115),4,1.0478030227364143,2.1649348980190553e-15,1e-08,ok,True
+survey H2 (N=115),4,1.090601431982119,2.040034807748725e-15,1e-08,ok,True
+survey H3a (N=115),8,2.7292735277873295,2.4424906541753444e-15,1e-08,ok,True
+survey H3b (N=115),8,1.9112480271662287,2.3869795029440866e-15,1e-08,ok,True
+stress: nearly collinear columns (1e-6),7,2001178.6007776638,68.10775473693502,1e-08,DIFFERENT,False
+stress: exactly duplicated column,7,1.6834209450669944e+16,,1e-08,solver error: Singular matrix,False
